@@ -89,11 +89,16 @@ publish-secure-packages:
     - python3 setup.py sdist bdist_wheel
     - |
       echo "=== Uploading to GitLab Package Registry ==="
-      twine upload \
-        --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" \
-        -u "gitlab-ci-token" \
-        -p "${CI_JOB_TOKEN}" \
-        dist/* --verbose || echo "⚠️ Upload failed, but build passed"
+      if [ -n "$GITLAB_BASE_URL" ] && [ -n "$CI_JOB_TOKEN" ]; then
+          twine upload \
+            --repository-url "${GITLAB_BASE_URL}/api/v4/projects/${CI_PROJECT_ID}/packages/pypi" \
+            -u "gitlab-ci-token" \
+            -p "${CI_JOB_TOKEN}" \
+            dist/* --verbose || echo "⚠️ Upload failed, but build passed"
+      else
+          echo "[!] GITLAB_BASE_URL or CI_JOB_TOKEN not set. Skipping upload."
+      fi
+
 
   tags:
     - docker
