@@ -45,4 +45,4 @@ if [ -n "$CI_JOB_TOKEN" ] && [ -n "$GITLAB_BASE_URL" ]; then
     echo "[+] Upload successful."
 else
     echo "[!] CI_JOB_TOKEN or CI_SERVER_URL not found. Upload skipped (normal locally)."
-fi 
+fi  
