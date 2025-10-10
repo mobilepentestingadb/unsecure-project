@@ -28,7 +28,7 @@ if [ "$DEP_FILE" = "requirements.txt" ]; then
     grep -E '^[a-zA-Z0-9_\-]+' "$DEP_FILE" > "$SAFE_LIST"
 else
     jq -r '.default | to_entries[] | "\(.key)==\(.value.version)"' "$DEP_FILE" > "$SAFE_LIST"
-fi
+fi 
 
 if [ -n "$CI_JOB_TOKEN" ] && [ -n "$GITLAB_BASE_URL" ]; then
     TAG=$(git rev-parse --short HEAD)
