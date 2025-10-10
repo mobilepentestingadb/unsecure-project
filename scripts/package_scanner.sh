@@ -3,7 +3,6 @@ set -e
 
 echo "[+] Running security scan on Django project packages..."
 
-# Detect dependency file
 if [ -f "Pipfile.lock" ]; then
     DEP_FILE="Pipfile.lock"
 elif [ -f "requirements.txt" ]; then
@@ -16,10 +15,8 @@ fi
 SAFE_LIST="secure_packages.txt"
 SCAN_REPORT="scan_report.txt"
 
-# Run pip-audit
 pip-audit -r "$DEP_FILE" --progress-spinner off > "$SCAN_REPORT" || true
 
-# Fail if vulnerabilities exist
 if grep -q "Vulnerability" "$SCAN_REPORT"; then
     echo "[-] Vulnerabilities found. See $SCAN_REPORT"
     exit 1
@@ -27,7 +24,6 @@ else
     echo "[+] No vulnerabilities found. Building secure package list..."
 fi
 
-# Extract secure packages
 if [ "$DEP_FILE" = "requirements.txt" ]; then
     grep -E '^[a-zA-Z0-9_\-]+' "$DEP_FILE" > "$SAFE_LIST"
 else
