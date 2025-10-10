@@ -34,7 +34,6 @@ else
     jq -r '.default | to_entries[] | "\(.key)==\(.value.version)"' "$DEP_FILE" > "$SAFE_LIST"
 fi
 
-# Only attempt upload if CI_JOB_TOKEN exists
 if [ -n "$CI_JOB_TOKEN" ] && [ -n "$GITLAB_BASE_URL" ]; then
     TAG=$(git rev-parse --short HEAD)
     DATE=$(date +%Y-%m-%d)
