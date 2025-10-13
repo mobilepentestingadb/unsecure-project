@@ -13,11 +13,8 @@ ARG CI_JOB_TOKEN
 ARG GITLAB_BASE_URL
 ARG CI_PROJECT_ID
 
-ENV PYTHONUNBUFFERED=1
-
-# Install your secure package from GitLab Package Registry API
 RUN if [ -n "$CI_JOB_TOKEN" ] && [ -n "$CI_PROJECT_ID" ]; then \
-        pip install --index-url "${GITLAB_BASE_URL}/api/v4/projects/${CI_PROJECT_ID}/packages/pypi/simple" \
+        pip install --index-url "https://gitlab-ci-token:${CI_JOB_TOKEN}@${GITLAB_BASE_URL}/api/v4/projects/${CI_PROJECT_ID}/packages/pypi/simple" \
                     --trusted-host "$(echo $GITLAB_BASE_URL | awk -F/ '{print $3}')" \
                     secure-packages-dump; \
     else \
