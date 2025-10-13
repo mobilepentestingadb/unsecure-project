@@ -7,12 +7,14 @@ build-test-image:
   services:
     - docker:dind
   script:
-    - echo "🔧 Building Docker image using GitLab PyPI registry..."
-    - docker build \
+    - |
+      echo "🔧 Building Docker image using GitLab PyPI registry..."
+      docker build \
         --build-arg CI_API_V4_URL="${CI_API_V4_URL}" \
         --build-arg CI_PROJECT_ID="${CI_PROJECT_ID}" \
         --build-arg CI_JOB_TOKEN="${CI_JOB_TOKEN}" \
         -t "$IMAGE_NAME" ./test
+
   tags:
     - docker
   artifacts:
