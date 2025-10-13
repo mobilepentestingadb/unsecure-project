@@ -1,7 +1,9 @@
+include:
+  - local: 'test/.gitlab-ci.yml'
+
 stages:
   - test
   - publish
-  - trigger
 
 test-precommit:
   stage: test
@@ -30,7 +32,11 @@ test-precommit:
   #   paths:
   #     - secure_packages.txt
   #   expire_in: "30 days"
-  
+
+  rules:
+    - changes:
+      - test/**/*
+
   tags:
     - docker
 
@@ -46,6 +52,7 @@ publish-secure-packages:
 
   script:
     - echo "=== Preparing Secure Packages for Registry ==="
+    
     # - mkdir -p dist dummy_pkg
     # - echo "" > dummy_pkg/__init__.py
 
@@ -94,8 +101,7 @@ publish-secure-packages:
     #       echo "[!] GITLAB_BASE_URL or CI_JOB_TOKEN not set. Skipping upload."
     #   fi
 
-trigger-test-pipeline:
-  stage: trigger
-  trigger:
-    include: test/.gitlab-ci.yml
-    strategy: depend
+  rules:
+    - changes:
+      - test/**/*
+    - when: never
