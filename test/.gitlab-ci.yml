@@ -6,8 +6,6 @@ variables:
 
 build-test-image:
   stage: build
-  services:
-    - docker:dind
   script:
     - docker build --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN -t test-image .
   tags:
@@ -16,11 +14,8 @@ build-test-image:
     - changes:
         - test/**/*
 
-
 run-test:
   stage: test
-  services:
-    - docker:dind
   script:
     - docker run --rm test-image
   tags:
