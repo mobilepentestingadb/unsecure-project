@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 # variables:
 #   IMAGE_NAME: "$CI_REGISTRY_IMAGE/test-runner:latest"
 #   DOCKER_HOST: tcp://docker:2375
 #   DOCKER_TLS_CERTDIR: ""
+=======
+variables:
+  IMAGE_NAME: "$CI_REGISTRY_IMAGE/test-runner:latest"
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+
+>>>>>>> 6f3a7e86c91e0670a822849dbe94a85b2ecef667
 
 
 # build-test-image:
