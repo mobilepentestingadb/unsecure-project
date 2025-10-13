@@ -1,2 +1,1 @@
---index-url https://gitlab-ci-token:${CI_JOB_TOKEN}@${GITLAB_BASE_URL}/api/v4/projects/1/packages/pypi/simple
 secure-packages-dump==1.0.0
