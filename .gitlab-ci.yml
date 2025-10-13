@@ -105,9 +105,15 @@
 #   only:
 #     - main
 
-test_var:
-  image: python:3.11-slim
-  tags:
-    - docker
-  script:
-    echo "$CI_API_V4_URL"
+# ======================================
+# Global GitLab CI/CD Pipeline
+# Acts as the entrypoint for all child pipelines.
+# ======================================
+
+stages:
+  - test
+  - build
+  - deploy
+
+include:
+  - local: "test/.gitlab-ci.yml"

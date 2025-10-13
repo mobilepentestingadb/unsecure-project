@@ -1,20 +1,21 @@
-# Dockerfile
 FROM python:3.11-slim
 
-LABEL maintainer="AppSec <nigaram@bankrepublic.az>"
-LABEL purpose="Custom GitLab pipeline image for testing"
-
-# Install system packages
-RUN apt-get update && apt-get install -y \
-    gcc curl build-essential python3-dev libffi-dev \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy the script into container
 WORKDIR /app
-COPY test.py /app/test.py
 
-# Install Python dependencies
-RUN pip install --no-cache-dir requests
+# Install pip and authenticate with GitLab PyPI (using CI_JOB_TOKEN)
+ARG CI_API_V4_URL
+ARG CI_PROJECT_ID
+ARG CI_JOB_TOKEN
 
-# Run test script by default
-ENTRYPOINT ["python", "/app/test.py"]
+ENV PACKAGE_REGISTRY_NAME==secure-packages-dump
+
+RUN pip install --upgrade pip && \
+    pip install --index-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple" \
+    --extra-index-url "https://pypi.org/simple" \
+    --trusted-host gitlab.bankrepublic.az \
+    --trusted-host 10.22.255.225 \
+    ${PACKAGE_REGISTRY_NAME}==0.0.1
+
+COPY test.py .
+
+CMD ["python", "test.py"]
