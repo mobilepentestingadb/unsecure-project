@@ -1,14 +1,17 @@
 image: docker:20.10
 
-# variables:
-#   DOCKER_HOST: tcp://docker:2375/
-#   DOCKER_DRIVER: overlay2
-#   DOCKER_TLS_CERTDIR: ""
+stages:
+  - build
+  - test
 
 build-test-image:
   stage: build
   script:
-    - docker build --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN -t test-image .
+    - |
+      docker build 
+      --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN 
+      --build-arg GITLAB_BASE_URL=$GITLAB_BASE_URL 
+      -t test-image .
   tags:
     - docker
   rules:
