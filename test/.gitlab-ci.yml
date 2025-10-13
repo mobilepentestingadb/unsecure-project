@@ -7,11 +7,11 @@ stages:
 build-test-image:
   stage: build
   script:
-    - |
-      docker build 
-      --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN 
-      --build-arg GITLAB_BASE_URL=$GITLAB_BASE_URL 
+  - docker build \
+      --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN \
+      --build-arg GITLAB_BASE_URL=$GITLAB_BASE_URL \
       -t test-image .
+
   tags:
     - docker
   rules:
