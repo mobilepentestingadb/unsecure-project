@@ -34,10 +34,6 @@
 #   tags:
 #     - docker
 
-stages:
-  - build
-  - run
-
 build-test-image:
   stage: build
   image: docker:20.10
@@ -52,7 +48,7 @@ build-test-image:
         - test/**/*
 
 run-test:
-  stage: run
+  stage: deploy
   image: docker:20.10
   services:
     - docker:dind
