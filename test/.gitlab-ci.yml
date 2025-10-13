@@ -7,8 +7,8 @@ stages:
 build-test-image:
   stage: build
   script:
-    - docker build -t test-image test/ \
-        --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN \
+    - docker build -t test-image test/
+        --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN
         --build-arg GITLAB_BASE_URL=$GITLAB_BASE_URL
   tags:
     - docker
