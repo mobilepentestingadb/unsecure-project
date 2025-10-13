@@ -106,6 +106,7 @@
 #     - main
 
 test_var:
+  image: python:3.11-slim
   tags:
     - docker
   script:
