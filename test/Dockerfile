@@ -8,10 +8,11 @@ COPY test.py .
 # Upgrade pip
 RUN pip install --upgrade pip
 
-# Install your secure package from GitLab Package Registry
 # Uses environment variables set in CI (GITLAB_BASE_URL, CI_JOB_TOKEN)
 ARG CI_JOB_TOKEN
 ARG GITLAB_BASE_URL
+
+ENV PYTHONUNBUFFERED=1
 
 RUN if [ -n "$CI_JOB_TOKEN" ]; then \
         pip install --index-url "${GITLAB_BASE_URL}/root/django.nv/-/packages/3/simple" \
