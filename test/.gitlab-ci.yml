@@ -1,0 +1,67 @@
+stages:
+  - build
+  - test
+  - publish
+
+build_custom_image:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_DRIVER: overlay2
+  script:
+    - echo "Building custom Python image..."
+    - docker build -t "${CI_REGISTRY_IMAGE}:test-build" .
+    - echo "✅ Image built successfully: ${CI_REGISTRY_IMAGE}:test-build"
+  artifacts:
+    paths:
+      - test/Dockerfile
+  rules:
+    - changes:
+        - test/**
+        - .gitlab-ci.yml
+  tags:
+    - docker
+
+run_test:
+  stage: test
+  image: docker:latest
+  services:
+    - docker:dind
+  dependencies:
+    - build-custom-image
+  script:
+    - echo "Running tests in custom image..."
+    - docker run --name test-runner "${CI_REGISTRY_IMAGE}:test-build" || true
+    - docker cp test-runner:/app/test_report.json .
+    - docker rm -f test-runner || true
+  artifacts:
+    paths:
+      - test_report.json
+    expire_in: 7 days
+  rules:
+    - changes:
+        - test/**
+        - .gitlab-ci.yml
+  tags:
+    - docker
+
+push_image:
+  stage: publish
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_DRIVER: overlay2
+  script:
+    - echo "Logging in to GitLab registry..."
+    - echo "${CI_JOB_TOKEN}" | docker login -u "${CI_REGISTRY_USER}" --password-stdin "${CI_REGISTRY}"
+    - docker tag "${CI_REGISTRY_IMAGE}:test-build" "${CI_REGISTRY_IMAGE}:latest"
+    - docker push "${CI_REGISTRY_IMAGE}:latest"
+  rules:
+    - changes:
+        - test/**
+        - .gitlab-ci.yml
+  tags:
+    - docker
