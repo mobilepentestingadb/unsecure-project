@@ -100,12 +100,17 @@ stages:
 #           echo "[!] GITLAB_BASE_URL or CI_JOB_TOKEN not set. Skipping upload."
 #       fi
 
+<<<<<<< HEAD
 
 #   tags:
 #     - docker
+=======
+  tags:
+    - docker
+>>>>>>> 0aad21b80c474c4498a3255eae979acf94278dfe
 
 trigger-test-pipeline:
-  stage: test-dir-trigger
+  stage: trigger
   trigger:
     include: test/.gitlab-ci.yml
     strategy: depend
