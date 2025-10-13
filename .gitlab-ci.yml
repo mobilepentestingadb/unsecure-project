@@ -100,7 +100,6 @@ publish-secure-packages:
           echo "[!] GITLAB_BASE_URL or CI_JOB_TOKEN not set. Skipping upload."
       fi
 
-
   tags:
     - docker
 
