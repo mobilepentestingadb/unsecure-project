@@ -48,7 +48,7 @@ build-test-image:
         - test/**/*
 
 run-test:
-  stage: deploy
+  stage: test
   image: docker:20.10
   services:
     - docker:dind

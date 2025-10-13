@@ -4,7 +4,6 @@ include:
 stages:
   - test
   - publish
-  - deploy
 
 test-precommit:
   stage: test
