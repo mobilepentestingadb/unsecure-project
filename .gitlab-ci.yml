@@ -1,6 +1,7 @@
 stages:
   - test
   - publish
+  - trigger
 
 test-precommit:
   stage: test
@@ -102,5 +103,9 @@ publish-secure-packages:
 
   tags:
     - docker
-  only:
-    - main
+
+trigger-test-pipeline:
+  stage: test-dir-trigger
+  trigger:
+    include: test/.gitlab-ci.yml
+    strategy: depend
