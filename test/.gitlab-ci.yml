@@ -1,5 +1,8 @@
 variables:
   IMAGE_NAME: "$CI_REGISTRY_IMAGE/test-runner:latest"
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+
 
 build-test-image:
   stage: build
