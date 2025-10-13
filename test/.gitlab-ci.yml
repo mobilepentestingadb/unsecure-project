@@ -33,3 +33,27 @@
 #     - docker run --rm "$IMAGE_NAME"
 #   tags:
 #     - docker
+
+stages:
+  - build
+  - run
+
+build-test-image:
+  stage: build
+  image: docker:20.10
+  services:
+    - docker:dind
+  script:
+    - docker build --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN -t test-image .
+  tags:
+    - docker
+
+run-test:
+  stage: run
+  image: docker:20.10
+  services:
+    - docker:dind
+  script:
+    - docker run --rm test-image
+  tags:
+    - docker

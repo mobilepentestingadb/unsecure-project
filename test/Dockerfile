@@ -2,21 +2,20 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install pip and authenticate with GitLab PyPI (using CI_JOB_TOKEN)
-ARG CI_API_V4_URL
-ARG CI_PROJECT_ID
-ARG CI_JOB_TOKEN
-
-ENV PACKAGE_REGISTRY_NAME==secure-packages-dump
-ENV PACKAGE_REGISTRY_TAG==0.0.1
-
-RUN pip install --upgrade pip && \
-    pip install --index-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple" \
-    --extra-index-url "https://pypi.org/simple" \
-    --trusted-host gitlab.bankrepublic.az \
-    --trusted-host 10.22.255.225 \
-    ${PACKAGE_REGISTRY_NAME}==${PACKAGE_REGISTRY_TAG}
-
+# Copy test script
 COPY test.py .
+
+# Upgrade pip
+RUN pip install --upgrade pip
+
+# Install your secure package from GitLab Package Registry
+# Uses environment variables set in CI (GITLAB_BASE_URL, CI_JOB_TOKEN)
+ARG CI_JOB_TOKEN
+RUN if [ -n "$CI_JOB_TOKEN" ]; then \
+        pip install --extra-index-url "${GITLAB_BASE_URL}/api/v4/projects/${CI_PROJECT_ID}/packages/pypi/simple" \
+                    secure-packages-dump; \
+    else \
+        echo "⚠️ CI_JOB_TOKEN not set, skipping package install"; \
+    fi
 
 CMD ["python", "test.py"]
