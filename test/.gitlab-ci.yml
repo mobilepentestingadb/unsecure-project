@@ -47,6 +47,9 @@ build-test-image:
     - docker build --build-arg CI_JOB_TOKEN=$CI_JOB_TOKEN -t test-image .
   tags:
     - docker
+  rules:
+    - changes:
+        - test/**/*
 
 run-test:
   stage: run
@@ -57,3 +60,6 @@ run-test:
     - docker run --rm test-image
   tags:
     - docker
+  rules:
+    - changes:
+        - test/**/*
