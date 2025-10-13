@@ -104,9 +104,3 @@ publish-secure-packages:
     - docker
   only:
     - main
-
-======================================
-Global GitLab CI/CD Pipeline
-Acts as the entrypoint for all child pipelines.
-======================================
-
