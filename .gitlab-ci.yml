@@ -1,7 +1,2 @@
 include:
   - local: 'test/.gitlab-ci.yml'
-
-rules:
-  - changes:
-    - test/**/*
-  - when: never
