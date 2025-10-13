@@ -2,6 +2,7 @@ include:
   - local: 'test/.gitlab-ci.yml'
 
 stages:
+  - build
   - test
   - publish
 
