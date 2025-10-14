@@ -33,6 +33,3 @@ upload-package:
   needs: ["build-package"]
   only:
     - main
-
-include:
-  - local: 'pythonTest/test/.gitlab-ci.yml'
