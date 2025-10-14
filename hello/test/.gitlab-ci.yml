@@ -8,7 +8,9 @@ test-hello-package:
   script:
     - python -m pip install --upgrade pip
     - echo "🧪 Installing hello-package from GitLab Package Registry"
-    - pip install --no-deps hello-package
+    - pip install --no-deps 
+      --trusted-host gitlab-ce02.bankrespublika.az 
+        hello-package
     - python hello/test/test.py
   needs:
     - job: upload-package
