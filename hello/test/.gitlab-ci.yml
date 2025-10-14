@@ -11,10 +11,10 @@ test-hello-package:
   script:
     - python -m pip install --upgrade pip
     - echo "🧪 Installing hello-package from GitLab Package Registry"
-    - pip install --index-url "${PIP_INDEX_URL}" \
-        --trusted-host gitlab-ce02.bankrespublika.az \
-        --no-deps \
-        --extra-index-url "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab-ce02.bankrespublika.az/api/v4/projects/${CI_PROJECT_ID}/packages/pypi/simple" \
+    - pip install --index-url "${PIP_INDEX_URL}"
+        --trusted-host gitlab-ce02.bankrespublika.az
+        --no-deps
+        --extra-index-url "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab-ce02.bankrespublika.az/api/v4/projects/${CI_PROJECT_ID}/packages/pypi/simple"
         hello-package
     - python hello/test/test.py
   needs:
