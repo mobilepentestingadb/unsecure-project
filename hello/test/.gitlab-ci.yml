@@ -1,6 +1,8 @@
 stages:
   - test
 
+variables:
+  GITLAB_HOSTNAME: "gitlab-ce02.bankrespublika.az"
 test-hello-package:
   stage: test
   image: python:3.11
@@ -9,8 +11,8 @@ test-hello-package:
     - python -m pip install --upgrade pip
     - echo "🧪 Installing hello-package from GitLab Package Registry"
     - pip install 
-      --index-url "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab-ce02.bankrespublika.az/api/v4/projects/${CI_PROJECT_ID}/packages/pypi/simple"
-      --trusted-host gitlab-ce02.bankrespublika.az 
+      --index-url "http://gitlab-ci-token:${CI_JOB_TOKEN}@${GITLAB_HOSTNAME}/api/v4/projects/${CI_PROJECT_ID}/packages/pypi/simple"
+      --trusted-host ${GITLAB_HOSTNAME}
       --no-deps
       hello-package
     - python hello/test/test.py
