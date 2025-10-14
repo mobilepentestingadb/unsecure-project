@@ -5,18 +5,11 @@ test-hello-package:
   stage: test
   image: python:3.11
   variables:
-    # GitLab automatically provides CI_API_V4_URL and CI_PROJECT_ID
     PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
   script:
-    - echo "🧪 Using package index: ${PIP_INDEX_URL}"
-    
-    # Install your uploaded package from the GitLab Package Registry
+    - echo "🧪 Installing hello-package from GitLab Package Registry"
     - pip install --index-url "${PIP_INDEX_URL}" --no-deps hello-package
-
-    # Run the test script that uses your package
-    - python test.py
-
-  # Optional: make sure this job runs only after successful upload
+    - python pythonTest/test/test.py
   needs:
     - job: upload-package
       artifacts: false
