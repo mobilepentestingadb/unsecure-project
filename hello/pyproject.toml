@@ -2,6 +2,13 @@
 requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "hello-package"
+version = "0.0.1"
+authors = [{name = "GitLab Example"}]
+description = "A simple hello world package"
+license = {text = "MIT"}
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["hello_package"]
