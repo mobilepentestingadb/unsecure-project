@@ -9,7 +9,7 @@ test-hello-package:
   script:
     - echo "🧪 Installing hello-package from GitLab Package Registry"
     - pip install --index-url "${PIP_INDEX_URL}" --no-deps hello-package
-    - python pythonTest/test/test.py
+    - python test.py
   needs:
     - job: upload-package
       artifacts: false
