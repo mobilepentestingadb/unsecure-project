@@ -9,7 +9,6 @@ variables:
   PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
   GITLAB_BASE_URL: "${GITLAB_BASE_URL}"
 
-# ---- Build the Python package ----
 build-package:
   stage: build
   image: python:3.11
