@@ -29,9 +29,9 @@ upload-package:
     - pip install --upgrade pip setuptools wheel
     - pip install --upgrade twine --index-url https://pypi.org/simple
     - cd hello
-    - twine upload --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" \
-        -u gitlab-ci-token \
-        -p "${CI_JOB_TOKEN}" \
+    - twine upload --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi"
+        -u gitlab-ci-token
+        -p "${CI_JOB_TOKEN}"
         dist/*
   needs: ["build-package"]
   only:
