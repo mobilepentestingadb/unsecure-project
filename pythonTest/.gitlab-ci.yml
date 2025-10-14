@@ -1,0 +1,35 @@
+stages:
+  - build
+  - upload
+
+variables:
+  PACKAGE_NAME: "hello-package"
+  PACKAGE_VERSION: "0.1.0"
+  PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
+
+build-package:
+  stage: build
+  image: python:3.11
+  script:
+    - pip install --upgrade build twine
+    - python -m build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1h
+
+upload-package:
+  stage: upload
+  image: python:3.11
+  script:
+    - pip install --upgrade twine
+    - twine upload --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" \
+        -u gitlab-ci-token \
+        -p "${CI_JOB_TOKEN}" dist/*
+  needs:
+    - [build-package]
+  only:
+    - main
+
+include:
+  - local: 'test/.gitlab-ci.yml'

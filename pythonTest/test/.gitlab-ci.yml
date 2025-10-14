@@ -1,0 +1,11 @@
+stages:
+  - test
+
+test-hello-package:
+  stage: test
+  image: python:3.11
+  variables:
+    PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
+  script:
+    - pip install --index-url "${PIP_INDEX_URL}" --no-deps hello-package
+    - python test/test.py

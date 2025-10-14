@@ -1,2 +1,2 @@
 include:
-  - local: 'test/.gitlab-ci.yml'
+  - local: 'pythonTest/.gitlab-ci.yml'
