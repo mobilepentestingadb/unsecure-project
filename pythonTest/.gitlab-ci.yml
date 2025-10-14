@@ -5,9 +5,9 @@ stages:
 
 variables:
   PACKAGE_NAME: "hello-package"
-  PACKAGE_VERSION: "0.1.0"
+  PACKAGE_VERSION: "0.0.1"
   PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
-  GITLAB_BASE_URL: "${GITLAB_BASE_URL:-https://gitlab.bankrepublic.az}"
+  GITLAB_BASE_URL: "${GITLAB_BASE_URL}"
 
 # ---- Build the Python package ----
 build-package:
@@ -43,4 +43,4 @@ upload-package:
 
 # ---- Include the test stage from subdir ----
 include:
-  - local: 'pythonTest/test/.gitlab-ci.yml'
+  - local: 'test/.gitlab-ci.yml'

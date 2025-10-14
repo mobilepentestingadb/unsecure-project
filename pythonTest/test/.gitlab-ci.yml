@@ -14,7 +14,7 @@ test-hello-package:
     - pip install --index-url "${PIP_INDEX_URL}" --no-deps hello-package
 
     # Run the test script that uses your package
-    - python pythonTest/test/test_script.py
+    - python test.py
 
   # Optional: make sure this job runs only after successful upload
   needs:
