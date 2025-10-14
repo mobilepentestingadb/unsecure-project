@@ -1,12 +1,16 @@
 stages:
   - test
 
+variables:
+  PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
+
 test-hello-package:
   stage: test
   image: python:3.11
   variables:
-    PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
   script:
+    - python -m pip install --upgrade pip
+
     - echo "🧪 Installing hello-package from GitLab Package Registry"
     - pip install 
         --index-url "${PIP_INDEX_URL}" 
