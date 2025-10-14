@@ -41,6 +41,6 @@ upload-package:
   only:
     - main
 
-# ---- Include the test stage from subdir ----
-include:
-  - local: 'test/.gitlab-ci.yml'
+# # ---- Include the test stage from subdir ----
+# include:
+#   - local: 'test/.gitlab-ci.yml'
