@@ -14,33 +14,26 @@ build-package:
   stage: build
   image: python:3.11
   script:
-    # Ensure build tools are installed
-    - pip install --upgrade build
-
-    # Dynamically update setup.cfg project URL based on env
-    - export PROJECT_URL="${GITLAB_BASE_URL}/${CI_PROJECT_PATH}"
-    - sed -i "s|^url = .*|url = ${PROJECT_URL}|" setup.cfg
-
-    # Build the package
-    - python -m build
+    - pip install --upgrade setuptools wheel
+    - echo "📦 Building package with dynamic URL"
+    - python pythonTest/setup.py sdist bdist_wheel
   artifacts:
     paths:
-      - dist/
+      - pythonTest/dist/
     expire_in: 1h
 
-# ---- Upload the package to GitLab PyPI registry ----
 upload-package:
   stage: upload
   image: python:3.11
   script:
     - pip install --upgrade twine
+    - echo "🚀 Uploading package to GitLab PyPI registry"
+    - cd pythonTest
     - twine upload --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" \
-        -u gitlab-ci-token \
-        -p "${CI_JOB_TOKEN}" dist/*
+        -u gitlab-ci-token -p "${CI_JOB_TOKEN}" dist/*
   needs: ["build-package"]
   only:
     - main
 
-# # ---- Include the test stage from subdir ----
-# include:
-#   - local: 'test/.gitlab-ci.yml'
+include:
+  - local: 'pythonTest/test/.gitlab-ci.yml'
