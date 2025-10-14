@@ -15,7 +15,7 @@ build-package:
   script:
     - pip install --upgrade setuptools wheel
     - echo "📦 Building package with dynamic URL"
-    - python pythonTest/setup.py sdist bdist_wheel
+    - python setup.py sdist bdist_wheel
   artifacts:
     paths:
       - pythonTest/dist/
@@ -35,4 +35,4 @@ upload-package:
     - main
 
 include:
-  - local: 'pythonTest/test/.gitlab-ci.yml'
+  - local: 'test/.gitlab-ci.yml'
