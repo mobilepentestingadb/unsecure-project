@@ -13,7 +13,6 @@ build-package:
   stage: build
   image: python:3.11
   script:
-    - cd pythonTest
     - pip install --upgrade setuptools wheel
     - echo "📦 Building package with dynamic URL"
     - python setup.py sdist bdist_wheel
