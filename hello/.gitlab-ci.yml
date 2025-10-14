@@ -32,6 +32,7 @@ upload-package:
         --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi"
         -u gitlab-ci-token
         -p "${CI_JOB_TOKEN}"
+        --verbose
         dist/*
   needs: ["build-package"]
   only:
