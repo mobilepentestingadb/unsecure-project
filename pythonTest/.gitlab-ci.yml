@@ -1,26 +1,34 @@
-include:
-  - local: './test/.gitlab-ci.yml'
-
 stages:
   - build
   - upload
+  - test
 
 variables:
   PACKAGE_NAME: "hello-package"
   PACKAGE_VERSION: "0.1.0"
   PIP_INDEX_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi/simple"
+  GITLAB_BASE_URL: "${GITLAB_BASE_URL:-https://gitlab.bankrepublic.az}"
 
+# ---- Build the Python package ----
 build-package:
   stage: build
   image: python:3.11
   script:
-    - pip install --upgrade build twine
+    # Ensure build tools are installed
+    - pip install --upgrade build
+
+    # Dynamically update setup.cfg project URL based on env
+    - export PROJECT_URL="${GITLAB_BASE_URL}/${CI_PROJECT_PATH}"
+    - sed -i "s|^url = .*|url = ${PROJECT_URL}|" setup.cfg
+
+    # Build the package
     - python -m build
   artifacts:
     paths:
       - dist/
     expire_in: 1h
 
+# ---- Upload the package to GitLab PyPI registry ----
 upload-package:
   stage: upload
   image: python:3.11
@@ -29,7 +37,10 @@ upload-package:
     - twine upload --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" \
         -u gitlab-ci-token \
         -p "${CI_JOB_TOKEN}" dist/*
-  needs:
-    - [build-package]
+  needs: ["build-package"]
   only:
     - main
+
+# ---- Include the test stage from subdir ----
+include:
+  - local: 'pythonTest/test/.gitlab-ci.yml'

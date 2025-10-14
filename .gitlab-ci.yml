@@ -1,2 +1,5 @@
+# Root GitLab CI pipeline
+# This file delegates all CI/CD logic to the pythonTest project folder.
+
 include:
-  - local: './pythonTest/.gitlab-ci.yml'
+  - local: 'pythonTest/.gitlab-ci.yml'
