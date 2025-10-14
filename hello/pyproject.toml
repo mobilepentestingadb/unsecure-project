@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hello-package"
-version = "0.0.1"
+version = 0.0.1+${CI_PIPELINE_ID}
 authors = [{name = "GitLab Example"}]
 description = "A simple hello world package"
 license = {text = "MIT"}
