@@ -19,3 +19,4 @@ test-hello-package:
   needs:
     - job: upload-package
       artifacts: false
+
