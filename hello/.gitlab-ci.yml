@@ -13,23 +13,27 @@ build-package:
   stage: build
   image: python:3.11
   script:
+    - cd hello
     - pip install --upgrade setuptools wheel
     - echo "📦 Building package with dynamic URL"
     - python setup.py sdist bdist_wheel
   artifacts:
     paths:
-      - pythonTest/dist/
+      - hello/dist/
     expire_in: 1h
 
 upload-package:
   stage: upload
   image: python:3.11
   script:
+    - cd hello
     - pip install --upgrade twine
     - echo "🚀 Uploading package to GitLab PyPI registry"
-    - cd pythonTest
     - twine upload --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" \
         -u gitlab-ci-token -p "${CI_JOB_TOKEN}" dist/*
   needs: ["build-package"]
   only:
     - main
+
+include:
+  - local: 'hello/test/.gitlab-ci.yml'
