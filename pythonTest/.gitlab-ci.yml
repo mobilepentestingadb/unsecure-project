@@ -1,3 +1,6 @@
+include:
+  - local: 'test/.gitlab-ci.yml'
+
 stages:
   - build
   - upload
@@ -30,6 +33,3 @@ upload-package:
     - [build-package]
   only:
     - main
-
-include:
-  - local: 'test/.gitlab-ci.yml'
